@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --t-bg-from: #fff5f8;
+    --t-bg-via: #fdf2f8;
+    --t-bg-to: #ffffff;
+    --t-dark-bg-from: #140812;
+    --t-dark-bg-via: #1d0b1a;
+    --t-dark-bg-to: #0e050d;
+    --t-dark-card: #21101f;
+    --t-dark-card-alt: #2b1628;
+    --t-sidebar-from: #2b0d24;
+    --t-sidebar-via: #20081b;
+    --t-sidebar-to: #140511;
+    --t-sidebar-border: rgba(244, 114, 182, 0.24);
+    --t-primary-from: #ec4899;
+    --t-primary-via: #f43f5e;
+    --t-primary-to: #c026d3;
+    --t-accent: #db2777;
+    --t-accent-dark: #be185d;
+    --t-soft-bg: #fdf2f8;
+    --t-soft-border: #fbcfe8;
+    --t-ring-track: #fce7f3;
+}
+
+@layer base {
+    body {
+        font-family: 'Plus Jakarta Sans', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+        color: #1e293b;
+        background-color: var(--t-bg-from);
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.25s ease, color 0.25s ease;
+    }
+}
+
+.theme-page-bg {
+    background: linear-gradient(135deg, var(--t-bg-from) 0%, var(--t-bg-via) 50%, var(--t-bg-to) 100%);
+}
+
+.theme-sidebar {
+    background: linear-gradient(180deg, var(--t-sidebar-from) 0%, var(--t-sidebar-via) 55%, var(--t-sidebar-to) 100%);
+    border-right: 1px solid var(--t-sidebar-border);
+}
+
+.theme-gradient {
+    background: linear-gradient(135deg, var(--t-primary-from) 0%, var(--t-primary-via) 52%, var(--t-primary-to) 100%);
+}
+
+.theme-gradient-bar {
+    background: linear-gradient(180deg, var(--t-primary-from) 0%, var(--t-primary-via) 100%);
+}
+
+.theme-soft-badge {
+    background-color: var(--t-soft-bg);
+    border: 1px solid var(--t-soft-border);
+    color: var(--t-accent-dark);
+}
+
+.theme-accent-text {
+    color: var(--t-accent);
+}
+
+.theme-card-border {
+    border-color: var(--t-soft-border);
+}
+
+/* =====================================================
+   DARK MODE (html.dark) — Nyaman, Kontras, & Mewah
+   ===================================================== */
+html.dark body {
+    background-color: var(--t-dark-bg-from);
+    color: #f1f5f9;
+}
+
+html.dark .theme-page-bg {
+    background: linear-gradient(135deg, var(--t-dark-bg-from) 0%, var(--t-dark-bg-via) 55%, var(--t-dark-bg-to) 100%);
+}
+
+html.dark header.sticky {
+    background-color: rgba(18, 10, 22, 0.82) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark footer {
+    background-color: rgba(18, 10, 22, 0.65) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .bg-white {
+    background-color: var(--t-dark-card) !important;
+}
+
+html.dark .bg-white\/80,
+html.dark .bg-white\/60 {
+    background-color: rgba(24, 14, 28, 0.82) !important;
+}
+
+/* Pertahankan tombol putih pada hero banner agar tetap kontras */
+html.dark .btn-hero-white {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-100,
+html.dark .bg-gray-100 {
+    background-color: var(--t-dark-card-alt) !important;
+}
+
+html.dark .theme-card-border,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/70,
+html.dark .border-slate-100,
+html.dark .border-slate-300 {
+    border-color: rgba(255, 255, 255, 0.11) !important;
+}
+
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-gray-900,
+html.dark .text-gray-800 {
+    color: #f8fafc !important;
+}
+
+html.dark .text-slate-800,
+html.dark .text-slate-700,
+html.dark .text-gray-700 {
+    color: #e2e8f0 !important;
+}
+
+html.dark .text-slate-600,
+html.dark .text-gray-600 {
+    color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400,
+html.dark .text-gray-500 {
+    color: #94a3b8 !important;
+}
+
+html.dark .theme-soft-badge {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #f9a8d4;
+}
+
+html.dark .theme-accent-text {
+    color: #f472b6;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+html.dark select,
+html.dark textarea {
+    background-color: #130b17 !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: #f8fafc !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #64748b !important;
+}
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-50\/80:hover,
+html.dark .hover\:bg-slate-50\/70:hover,
+html.dark .hover\:bg-slate-100:hover {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Pertahankan kertas cetak laporan & kartu tetap putih bersih */
+html.dark .print-paper {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+html.dark .print-paper * {
+    color: inherit;
+}
+
+@layer utilities {
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    html.dark body,
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+    }
+}
